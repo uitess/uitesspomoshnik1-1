@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека знаний - Русский язык</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .search-container {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+        }
+
+        .search-box button {
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #5a67d8;
+        }
+
+        .content {
+            display: flex;
+            min-height: 500px;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+        }
+
+        .categories h3 {
+            margin-bottom: 15px;
+            color: #ecf0f1;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-list li {
+            padding: 10px 15px;
+            margin: 5px 0;
+            background: #34495e;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .category-list li:hover,
+        .category-list li.active {
+            background: #667eea;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            background: white;
+        }
+
+        .article {
+            margin-bottom: 30px;
+        }
+
+        .article h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .article-content {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .edit-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .edit-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .edit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .edit-form input,
+        .edit-form textarea {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .edit-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Библиотека знаний</h1>
+            <p>Русский язык - изучение и редактирование материалов</p>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск по статьям...">
+                <button onclick="searchArticles()">Найти</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="sidebar">
+                <div class="categories">
+                    <h3>Категории</h3>
+                    <ul class="category-list">
+                        <li class="active" onclick="showCategory('grammar')">Грамматика</li>
+                        <li onclick="showCategory('orthography')">Орфография</li>
+                        <li onclick="showCategory('punctuation')">Пунктуация</li>
+                        <li onclick="showCategory('vocabulary')">Лексика</li>
+                        <li onclick="showCategory('style')">Стилистика</li>
+                        <li onclick="showCategory('history')">История языка</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="article">
+                    <h2 id="articleTitle">Правописание -тся и -ться в глаголах</h2>
+                    <div class="article-content" id="articleContent">
+                        <p>Одно из самых частых ошибок в русском языке - неправильное написание окончаний -тся и -ться у глаголов.</p>
+                        
+                        <h4>Правило:</h4>
+                        <p>Чтобы определить, как правильно писать, задайте вопрос к глаголу:</p>
+                        <ul>
+                            <li>Если вопрос оканчивается на -ТЬ (что делать? что сделать?) - пишем -ТЬСЯ</li>
+                            <li>Если вопрос оканчивается на -Т (что делает? что сделает?) - пишем -ТСЯ</li>
+                        </ul>
+                        
+                        <h4>Примеры:</h4>
+                        <p>Учиться (что делать?) - правильно с -ться<br>
+                        Учится (что делает?) - правильно с -тся</p>
+                    </div>
+
+                    <div class="edit-section">
+                        <h3>Редактировать статью</h3>
+                        <div class="edit-form">
+                            <input type="text" id="editTitle" placeholder="Заголовок статьи" value="Правописание -тся и -ться в глаголах">
+                            <textarea id="editContent" placeholder="Содержание статьи">Одно из самых частых ошибок в русском языке - неправильное написание окончаний -тся и -ться у глаголов.
+
+Правило:
+Чтобы определить, как правильно писать, задайте вопрос к глаголу:
+- Если вопрос оканчивается на -ТЬ (что делать? что сделать?) - пишем -ТЬСЯ
+- Если вопрос оканчивается на -Т (что делает? что сделает?) - пишем -ТСЯ
+
+Примеры:
+Учиться (что делать?) - правильно с -тьсяУчится (что делает?) - правильно с -тся</textarea>
+                            <div class="form-actions">
+                                <button class="btn btn-secondary" onclick="cancelEdit()">Отмена</button>
+                                <button class="btn btn-primary" onclick="saveArticle()">Сохранить</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Библиотека знаний о русском языке. Все права защищены.</p>
+        </div>
+    </div>
+
+    <script>
+        // Текущие данные статей (в реальном приложении это бы бралось из базы данных)
+        const articles = {
+            grammar: {
+                title: "Правописание -тся и -ться в глаголах",
+                content: `Одно из самых частых ошибок в русском языке - неправильное написание окончаний -тся и -ться у глаголов.
+
+Правило:
+Чтобы определить, как правильно писать, задайте вопрос к глаголу:
+- Если вопрос оканчивается на -ТЬ (что делать? что сделать?) - пишем -ТЬСЯ
+- Если вопрос оканчивается на -Т (что делает? что сделает?) - пишем -ТСЯ
+
+Примеры:
+Учиться (что делать?) - правильно с -ться
+Учится (что делает?) - правильно с -тся`
+            },
+            orthography: {
+                title: "Правописание приставок пре- и при-",
+                content: "Содержание статьи о приставках пре- и при-..."
+            }
+        };
+
+        function showCategory(category) {
+            // Обновляем активную категорию в меню
+            document.querySelectorAll('.category-list li').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Загружаем содержание статьи
+            if (articles[category]) {
+                document.getElementById('articleTitle').textContent = articles[category].title;
+                document.getElementById('articleContent').innerHTML = formatContent(articles[category].content);
+                
+                // Заполняем поля редактирования
+                document.getElementById('editTitle').value = articles[category].title;
+                document.getElementById('editContent').value = articles[category].content;
+            }
+        }
+
+        function formatContent(content) {
+            // Простое форматирование текста в HTML
+            return content
+                .split('\n\n')
+                .map(paragraph => {
+                    if (paragraph.includes(':')) {
+                        const [header, ...text] = paragraph.split(':');
+                        return <h4>${header}:</h4><p>${text.join(':')}</p>;
+                    }
+                    return <p>${paragraph}</p>;
+                })
+                .join('');
+        }
+
+        function searchArticles() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            alert(`Поиск по запросу: "${query}"\nВ реальном приложении здесь бы выполнялся поиск по базе данных.`);
+        }
+
+        function saveArticle() {
+            const title = document.getElementById('editTitle').value;
+            const content = document.getElementById('editContent').value;
+            
+            // В реальном приложении здесь бы было сохранение в базу данных
+            document.getElementById('articleTitle').textContent = title;
+            document.getElementById('articleContent').innerHTML = formatContent(content);
+            
+            alert('Статья успешно сохранена!');
+        }
+
+        function cancelEdit() {
+            // Восстанавливаем оригинальные значения
+            const currentCategory = document.querySelector('.category-list li.active').getAttribute('onclick').split("'")[1];
+            if (articles[currentCategory]) {
+                document.getElementById('editTitle').value = articles[currentCategory].title;
+                document.getElementById('editContent').value = articles[currentCategory].content;
+            }
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Можно добавить дополнительную логику инициализации
+        });
+    </script>
+</body>
+</html>
